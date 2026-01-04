@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Operational Arbitrage | Real Estate Drop-Servicing Blueprint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Chosen Palette: McKinsey/Consulting Professional */
+        /* Primary: #0F172A (Slate 900) - Authority */
+        /* Secondary: #3B82F6 (Blue 500) - Trust/Tech */
+        /* Background: #F8FAFC (Slate 50) - Clean/Light */
+        /* Accent: #10B981 (Emerald 500) - Growth/Profit */
+        
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .nav-item.active { background-color: #EFF6FF; color: #1D4ED8; border-right: 3px solid #1D4ED8; }
+        .chart-container { position: relative; width: 100%; max-width: 100%; height: 300px; }
+        
+        /* Custom Scrollbar for inner content */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+        /* Hide scrollbar for navigation but keep functionality */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <!-- Application Structure Plan: 
+         1. Dashboard Overview: visualizes the "Flywheel" concept and high-level financial goals.
+         2. The Service Arbitrage: Detailed breakdown of the Fiverr vs. Client pricing (Monetization).
+         3. The Tech Stack: Visualizing the automation flow (Zapier/Make/Glide) from Source Documents.
+         4. Marketing & Sales: The "Acquisition" strategy (Zillow Scraping, LinkedIn, Cold Calling).
+         5. Execution Roadmap: Step-by-step "Zero to Hero" text guide.
+         Reasoning: This structure moves from Strategy -> Financials -> Operations -> Growth -> Action.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white h-16 flex items-center justify-between px-6 shadow-md z-10">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center font-bold text-lg">A</div>
+            <div>
+                <h1 class="font-bold text-lg tracking-tight">ArbitrageOS</h1>
+                <p class="text-xs text-slate-400">Real Estate Drop-Servicing Blueprint</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+            <span class="bg-emerald-900 text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold">Live Simulation</span>
+            <span>Target: Top 1% Zillow Agents</span>
+        </div>
+    </header>
+
+    <div class="flex flex-1 h-[calc(100vh-4rem)]">
+        <!-- Sidebar Navigation -->
+        <nav class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between py-6">
+            <div class="flex flex-col gap-1 px-3">
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors text-left">
+                    <span>📊</span> The Flywheel Dashboard
+                </button>
+                <button onclick="switchView('arbitrage')" id="nav-arbitrage" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors text-left">
+                    <span>💰</span> Service Arbitrage Model
+                </button>
+                <button onclick="switchView('tech')" id="nav-tech" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors text-left">
+                    <span>⚙️</span> Automation Stack
+                </button>
+                <button onclick="switchView('growth')" id="nav-growth" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors text-left">
+                    <span>🚀</span> Marketing & Scraping
+                </button>
+                <button onclick="switchView('roadmap')" id="nav-roadmap" class="nav-item flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors text-left">
+                    <span>🗺️</span> Zero to Hero Roadmap
+                </button>
+            </div>
+            
+            <div class="px-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-500 uppercase mb-2">Projected MRR</p>
+                    <p class="text-2xl font-bold text-slate-800" id="mrr-display">$0</p>
+                    <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
+                        <span>▲</span> Based on active inputs
+                    </p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto custom-scroll bg-slate-50 p-8 relative">
+            
+            <!-- VIEW: DASHBOARD -->
+            <div id="view-dashboard" class="space-y-6 animate-fade-in">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">The Referral Flywheel & Strategy</h2>
+                    <p class="text-slate-600 mt-2 max-w-3xl">
+                        This model leverages the "Paradox of Lead Abundance and Operational Scarcity" (Source: T14). 
+                        Zillow agents have leads but lack the systems to nurture them. Your agency fills this gap using 
+                        global freelancer arbitrage, automated via Zapier, and delivered through a White Label Portal.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Flywheel Chart -->
+                    <div class="glass-panel p-6 rounded-xl lg:col-span-2">
+                        <h3 class="font-semibold text-slate-800 mb-4">The Growth Flywheel</h3>
+                        <div class="chart-container h-80">
+                            <canvas id="flywheelChart"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 text-center">
+                            Based on "The Referral Flywheel" & "10 Lessons on Flywheel Effect"
+                        </p>
+                    </div>
+
+                    <!-- Quick Stats / Goals -->
+                    <div class="space-y-6">
+                        <div class="glass-panel p-6 rounded-xl">
+                            <h3 class="font-semibold text-slate-800 mb-2">Agency KPIs</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="text-slate-500">Target Margin</span>
+                                        <span class="font-medium text-emerald-600">65%+</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-emerald-500 w-[65%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span class="text-slate-500">Churn Rate Goal</span>
+                                        <span class="font-medium text-blue-600">&lt; 5%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[95%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-xl">
+                            <h3 class="font-semibold text-slate-800 mb-3">Core Deliverables</h3>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-500 mt-0.5">✔</span>
+                                    <div>
+                                        <span class="font-medium block">Inbound/ISA</span>
+                                        <span class="text-slate-500 text-xs">Cold calling & lead qualification (CallingAgency)</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-500 mt-0.5">✔</span>
+                                    <div>
+                                        <span class="font-medium block">Listing Power Packs</span>
+                                        <span class="text-slate-500 text-xs">Virtual Staging & Enhancements (Stager AI)</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-green-500 mt-0.5">✔</span>
+                                    <div>
+                                        <span class="font-medium block">Client Portal App</span>
+                                        <span class="text-slate-500 text-xs">Custom Glide/SuiteDash App</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: ARBITRAGE -->
+            <div id="view-arbitrage" class="hidden space-y-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Service Arbitrage Calculator</h2>
+                    <p class="text-slate-600 mt-2 max-w-3xl">
+                        This tool calculates your potential Recurring Monthly Revenue (MRR) based on the cost difference 
+                        between Fiverr/Virtual Assistant delivery and the "Premier Agent" market rate.
+                        <br><span class="text-xs italic text-slate-400">Source: Virtual Latinos Cost Analysis & AgentUp Pricing Docs.</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Controls -->
+                    <div class="glass-panel p-6 rounded-xl space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Number of Clients</label>
+                            <input type="range" min="1" max="50" value="5" id="client-slider" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-right font-bold text-blue-600 mt-1" id="client-count">5 Agents</div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <p class="text-sm font-medium text-slate-700">Active Services</p>
+                            
+                            <label class="flex items-center justify-between p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <span class="text-sm">Inbox/CRM Mgmt</span>
+                                <input type="checkbox" checked class="service-toggle accent-blue-600" data-cost="150" data-price="500">
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <span class="text-sm">Virtual Staging (4/mo)</span>
+                                <input type="checkbox" checked class="service-toggle accent-blue-600" data-cost="40" data-price="200">
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <span class="text-sm">Social Media (Weekly)</span>
+                                <input type="checkbox" checked class="service-toggle accent-blue-600" data-cost="100" data-price="400">
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <span class="text-sm">Transaction Coord.</span>
+                                <input type="checkbox" class="service-toggle accent-blue-600" data-cost="200" data-price="450">
+                            </label>
+
+                            <label class="flex items-center justify-between p-3 border rounded-lg hover:bg-slate-50 cursor-pointer">
+                                <span class="text-sm">ISA Follow-up (Hrs)</span>
+                                <input type="checkbox" class="service-toggle accent-blue-600" data-cost="300" data-price="800">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visualization -->
+                    <div class="glass-panel p-6 rounded-xl lg:col-span-2 flex flex-col">
+                        <h3 class="font-semibold text-slate-800 mb-4">Monthly Profit Projection</h3>
+                        <div class="chart-container flex-1">
+                            <canvas id="arbitrageChart"></canvas>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mt-6 text-center">
+                            <div class="p-3 bg-red-50 rounded-lg">
+                                <p class="text-xs text-red-500 uppercase font-bold">Total Cost</p>
+                                <p class="text-lg font-bold text-red-700" id="total-cost">$0</p>
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <p class="text-xs text-blue-500 uppercase font-bold">Total Revenue</p>
+                                <p class="text-lg font-bold text-blue-700" id="total-rev">$0</p>
+                            </div>
+                            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-100 shadow-sm">
+                                <p class="text-xs text-emerald-500 uppercase font-bold">Net Profit</p>
+                                <p class="text-xl font-bold text-emerald-700" id="net-profit">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: TECH STACK -->
+            <div id="view-tech" class="hidden space-y-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">The Automation Stack (Zero Code)</h2>
+                    <p class="text-slate-600 mt-2 max-w-3xl">
+                        Real estate agents are overwhelmed by disparate tools. Your value proposition is the 
+                        <strong>Unified Client Portal</strong> backed by invisible automation.
+                        <br><span class="text-xs italic text-slate-400">Source: Glide / Zapier / Make / SuiteDash docs.</span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Architecture Diagram using HTML/CSS Grid -->
+                    <div class="glass-panel p-8 rounded-xl overflow-x-auto">
+                        <div class="min-w-[800px] flex justify-between items-center gap-4 relative">
+                            <!-- Step 1: Input -->
+                            <div class="flex flex-col items-center gap-4 z-10 w-48">
+                                <div class="bg-blue-100 text-blue-800 p-4 rounded-xl border border-blue-200 text-center w-full">
+                                    <div class="font-bold text-lg mb-1">Zillow / FUB</div>
+                                    <div class="text-xs">Lead Source</div>
+                                </div>
+                                <div class="h-8 w-0.5 bg-slate-300"></div>
+                                <div class="bg-indigo-100 text-indigo-800 p-4 rounded-xl border border-indigo-200 text-center w-full shadow-sm">
+                                    <div class="font-bold text-lg mb-1">Zapier / Make</div>
+                                    <div class="text-xs">The "Router"</div>
+                                    <div class="text-[10px] text-indigo-600 mt-2 bg-white px-2 py-1 rounded">Parseur Email Parsing</div>
+                                </div>
+                            </div>
+
+                            <!-- Connector Line -->
+                            <div class="h-0.5 bg-slate-300 flex-1 absolute top-1/2 left-0 w-full -z-0"></div>
+
+                            <!-- Step 2: Distribution -->
+                            <div class="flex flex-col items-center gap-8 z-10 w-48">
+                                <div class="bg-orange-100 text-orange-800 p-3 rounded-lg border border-orange-200 text-center w-full text-sm">
+                                    <strong>Fiverr / VA</strong>
+                                    <div class="text-xs opacity-75">Task Assignment</div>
+                                </div>
+                                <div class="bg-orange-100 text-orange-800 p-3 rounded-lg border border-orange-200 text-center w-full text-sm">
+                                    <strong>Stager AI</strong>
+                                    <div class="text-xs opacity-75">Auto-Processing</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Client View -->
+                            <div class="flex flex-col items-center gap-4 z-10 w-48">
+                                <div class="bg-emerald-100 text-emerald-800 p-4 rounded-xl border border-emerald-200 text-center w-full shadow-lg">
+                                    <div class="font-bold text-lg mb-1">Custom App</div>
+                                    <div class="text-xs">Glide / SuiteDash</div>
+                                </div>
+                                <div class="text-center text-xs text-slate-500 max-w-[150px]">
+                                    Agent sees completed tasks, photos, and leads here.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tech Details -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-panel p-6 rounded-xl">
+                            <h3 class="font-bold text-slate-800 mb-3">1. The Client Portal (The Face)</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Use <strong>Glide</strong> or <strong>SuiteDash</strong> (White Label) to create a simple app. 
+                                <br><strong>Features:</strong>
+                            </p>
+                            <ul class="text-sm space-y-2 text-slate-600">
+                                <li>• <strong>Task Request:</strong> "Order Staging" button.</li>
+                                <li>• <strong>Asset Library:</strong> Completed photos/flyers.</li>
+                                <li>• <strong>CRM View:</strong> Read-only view of processed leads.</li>
+                            </ul>
+                            <div class="mt-4 p-3 bg-yellow-50 text-yellow-800 text-xs rounded border border-yellow-100">
+                                <strong>Tip:</strong> Don't say "Fiverr". Say "Our Design Team".
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-xl">
+                            <h3 class="font-bold text-slate-800 mb-3">2. The Automation (The Brain)</h3>
+                            <p class="text-sm text-slate-600 mb-3">
+                                Use <strong>Zapier</strong> or <strong>Make.com</strong>.
+                                <br><strong>Workflows:</strong>
+                            </p>
+                            <ul class="text-sm space-y-2 text-slate-600">
+                                <li>• <strong>New Lead (Zillow Email)</strong> → Parseur → CRM → ISA Notification.</li>
+                                <li>• <strong>New Listing</strong> → Drive Folder → Create Trello Card (for VA).</li>
+                                <li>• <strong>VA Completes Task</strong> → Update Glide App → Notify Agent via SMS.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: GROWTH -->
+            <div id="view-growth" class="hidden space-y-6">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Marketing & Sales: The Scrape & Outreach</h2>
+                    <p class="text-slate-600 mt-2 max-w-3xl">
+                        You cannot rely on passive growth. You must aggressively target agents with high transaction volume but poor digital presence.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-blue-500">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Step 1: Zillow Scraping (Targeting)</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Use tools like <strong>Datablist</strong> or <strong>Parseur</strong> to extract agent data from Zillow.
+                        </p>
+                        <div class="bg-slate-100 p-4 rounded-lg text-sm font-mono text-slate-700">
+                            <strong>Filter Criteria:</strong><br>
+                            - Transactions: > 10/year (They have money)<br>
+                            - Reviews: > 4.5 Stars (They care about reputation)<br>
+                            - Listings: Active inventory<br>
+                            - Social: Look for broken links or inactivity (The Pain Point)
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl border-l-4 border-purple-500">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">Step 2: LinkedIn Outreach</h3>
+                        <p class="text-sm text-slate-600 mb-4">
+                            <strong>Matt Haycox / Expandi Strategy:</strong> Don't sell immediately. Solve a micro-problem.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm">
+                                <div class="text-xs font-bold text-purple-600 mb-1">Message 1 (The Hook)</div>
+                                <p class="text-xs text-slate-600 italic">"Hi [Name], saw your listing on [Street]. Great property, but I noticed the Zillow photos are dark. I ran one through our AI enhancer—mind if I send the 'after' photo for you to use free?"</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 p-3 rounded shadow-sm">
+                                <div class="text-xs font-bold text-purple-600 mb-1">Message 2 (The Pitch)</div>
+                                <p class="text-xs text-slate-600 italic">"Here it is. We build 'Listing Power Packs' like this for top agents. Takes 0 hours of your time. Worth a 5-min chat?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-xl">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4">Step 3: The Offer (Flywheel Entry)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 bg-slate-50 rounded border border-slate-200 text-center">
+                            <div class="text-2xl mb-2">🎁</div>
+                            <h4 class="font-bold text-sm">The Lead Magnet</h4>
+                            <p class="text-xs text-slate-500 mt-1">Free Virtual Staging of 1 empty room or a Free "Google My Business" Audit.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded border border-slate-200 text-center">
+                            <div class="text-2xl mb-2">📦</div>
+                            <h4 class="font-bold text-sm">The Core Offer</h4>
+                            <p class="text-xs text-slate-500 mt-1">"Listing Power Pack" (Photos, Description, Social Post) for $250 flat.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded border border-slate-200 text-center">
+                            <div class="text-2xl mb-2">🔄</div>
+                            <h4 class="font-bold text-sm">The Recurring</h4>
+                            <p class="text-xs text-slate-500 mt-1">"Full Agency Partner" - $1,500/mo for ISA, CRM, and Social.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: ROADMAP -->
+            <div id="view-roadmap" class="hidden space-y-8 pb-10">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">Zero to Hero: Execution Roadmap</h2>
+                    <p class="text-slate-600 mt-2">
+                        Your step-by-step checklist to launch this week.
+                    </p>
+                </div>
+
+                <div class="relative border-l-2 border-blue-200 ml-4 space-y-10">
+                    
+                    <!-- Phase 1 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-blue-600 border-4 border-white shadow"></span>
+                        <h3 class="text-xl font-bold text-slate-800">Phase 1: The Infrastructure (Days 1-3)</h3>
+                        <div class="mt-3 grid gap-3">
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Tech</span>
+                                <p class="text-sm text-slate-700">Set up <strong>Glide</strong> or <strong>SuiteDash</strong>. Create a "Request Service" form.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Talent</span>
+                                <p class="text-sm text-slate-700">Interview 3 Virtual Stagers and 2 Lead Gen VAs on Fiverr/Upwork. Establish flat-rate pricing.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-300 border-4 border-white shadow"></span>
+                        <h3 class="text-xl font-bold text-slate-800">Phase 2: The Scrape & Pitch (Days 4-10)</h3>
+                        <div class="mt-3 grid gap-3">
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Sales</span>
+                                <p class="text-sm text-slate-700">Scrape 100 Zillow agents in your target zip code (Use Datablist).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Action</span>
+                                <p class="text-sm text-slate-700">Send 50 "Value First" messages (Free photo enhancement or audit).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative pl-8">
+                        <span class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-slate-300 border-4 border-white shadow"></span>
+                        <h3 class="text-xl font-bold text-slate-800">Phase 3: Stabilization & Automating (Days 11-30)</h3>
+                        <div class="mt-3 grid gap-3">
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Ops</span>
+                                <p class="text-sm text-slate-700">Build the Zapier bridge. When a client orders on Glide, it should auto-email your VA instructions.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 shadow-sm flex items-start gap-3">
+                                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-2 py-1 rounded">Growth</span>
+                                <p class="text-sm text-slate-700">Upsell your first 3 "One-off" clients to the Monthly Retainer.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // --- View Switching Logic ---
+        function switchView(viewId) {
+            // Hide all views
+            ['dashboard', 'arbitrage', 'tech', 'growth', 'roadmap'].forEach(id => {
+                document.getElementById('view-' + id).classList.add('hidden');
+                document.getElementById('nav-' + id).classList.remove('active', 'bg-slate-50', 'text-blue-700');
+            });
+
+            // Show selected view
+            document.getElementById('view-' + viewId).classList.remove('hidden');
+            
+            // Update Nav
+            const nav = document.getElementById('nav-' + viewId);
+            nav.classList.add('active');
+        }
+
+        // --- Visualization & Content Choices: 
+        // 1. Chart.js used for 'Flywheel' (Doughnut) to show cyclical nature.
+        // 2. Chart.js used for 'Arbitrage' (Bar) to clearly compare Cost vs. Price.
+        // 3. HTML/Tailwind Grid used for 'Tech Stack' to avoid SVG/Mermaid requirement while keeping it visual.
+        
+        // --- Charts Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Flywheel Chart
+            const ctxFlywheel = document.getElementById('flywheelChart').getContext('2d');
+            new Chart(ctxFlywheel, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Acquisition (Scrape/Cold)', 'Service (Drop-Service)', 'Retention (Results/Portal)'],
+                    datasets: [{
+                        data: [30, 40, 30],
+                        backgroundColor: ['#3B82F6', '#10B981', '#6366F1'],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, font: { family: 'Inter' } } }
+                    }
+                }
+            });
+
+            // 2. Arbitrage Logic & Chart
+            const ctxArbitrage = document.getElementById('arbitrageChart').getContext('2d');
+            let arbitrageChart = new Chart(ctxArbitrage, {
+                type: 'bar',
+                data: {
+                    labels: ['Cost (Fiverr/VA)', 'Revenue (Agent Price)', 'Margin'],
+                    datasets: [{
+                        label: 'Monthly Financials',
+                        data: [0, 0, 0],
+                        backgroundColor: ['#EF4444', '#3B82F6', '#10B981'],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Calculator Logic
+            const clientSlider = document.getElementById('client-slider');
+            const clientCountDisp = document.getElementById('client-count');
+            const toggles = document.querySelectorAll('.service-toggle');
+            
+            function updateCalculator() {
+                const clients = parseInt(clientSlider.value);
+                clientCountDisp.innerText = clients + (clients === 1 ? ' Agent' : ' Agents');
+
+                let unitCost = 0;
+                let unitPrice = 0;
+
+                toggles.forEach(toggle => {
+                    if (toggle.checked) {
+                        unitCost += parseInt(toggle.dataset.cost);
+                        unitPrice += parseInt(toggle.dataset.price);
+                    }
+                });
+
+                const totalCost = unitCost * clients;
+                const totalRev = unitPrice * clients;
+                const netProfit = totalRev - totalCost;
+
+                // Update DOM
+                document.getElementById('total-cost').innerText = '$' + totalCost.toLocaleString();
+                document.getElementById('total-rev').innerText = '$' + totalRev.toLocaleString();
+                document.getElementById('net-profit').innerText = '$' + netProfit.toLocaleString();
+                document.getElementById('mrr-display').innerText = '$' + totalRev.toLocaleString();
+
+                // Update Chart
+                arbitrageChart.data.datasets[0].data = [totalCost, totalRev, netProfit];
+                arbitrageChart.update();
+            }
+
+            // Listeners
+            clientSlider.addEventListener('input', updateCalculator);
+            toggles.forEach(t => t.addEventListener('change', updateCalculator));
+
+            // Init
+            updateCalculator();
+        });
+    </script>
+</body>
+</html>
